@@ -113,14 +113,15 @@ ScreenGui.ResetOnSpawn = false
 ScreenGui.IgnoreGuiInset = true
 ScreenGui.Parent = PlayerGui
 
---// BOLA FLUTUANTE
+--// BOLA FLUTUANTE (ARRUMADA E MAIS BONITA)
 local Orb = Instance.new("ImageButton")
 Orb.Name = "FloatingOrb"
-Orb.Size = UDim2.new(0, 50, 0, 50)
+Orb.Size = UDim2.new(0, 55, 0, 55)
 Orb.Position = UDim2.new(0, 100, 0, 100)
-Orb.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
-Orb.Image = "rbxassetid://13818657668"
+Orb.BackgroundTransparency = 1 -- Remove o quadrado de fundo
+Orb.Image = "rbxassetid://126935126164697"
 Orb.ImageColor3 = Color3.fromRGB(255, 255, 255)
+Orb.ScaleType = Enum.ScaleType.Fit -- Ajusta a imagem perfeitamente
 Orb.Parent = ScreenGui
 
 local OrbCorner = Instance.new("UICorner", Orb)
@@ -131,12 +132,21 @@ OrbStroke.Color = Themes[CurrentTheme].Primary
 OrbStroke.Thickness = 2
 
 local OrbGlow = Instance.new("ImageLabel", Orb)
-OrbGlow.Size = UDim2.new(1.5, 0, 1.5, 0)
-OrbGlow.Position = UDim2.new(-0.25, 0, -0.25, 0)
+OrbGlow.Size = UDim2.new(1.6, 0, 1.6, 0)
+OrbGlow.Position = UDim2.new(-0.3, 0, -0.3, 0)
 OrbGlow.BackgroundTransparency = 1
 OrbGlow.Image = "rbxassetid://5028857472"
 OrbGlow.ImageColor3 = Themes[CurrentTheme].Primary
+OrbGlow.ImageTransparency = 0.5 -- Deixa o brilho suave
 OrbGlow.ZIndex = 0
+
+-- Efeito Hover (Bolinha cresce ao passar o mouse)
+Orb.MouseEnter:Connect(function()
+    TweenService:Create(Orb, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0, 62, 0, 62)}):Play()
+end)
+Orb.MouseLeave:Connect(function()
+    TweenService:Create(Orb, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(0, 55, 0, 55)}):Play()
+end)
 
 UpdateLoading(30)
 task.wait(0.3)
